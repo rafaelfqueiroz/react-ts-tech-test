@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { EstablishmentsTable } from "./EstablishmentsTable";
 import { EstablishmentsTableNavigation } from "./EstablishmentsTableNavigation";
-import { getEstablishmentRatings } from "../api/ratingsAPI";
+import { searchEstablishmentRatings } from "../api/ratingsAPI";
+import { AuthoritiesSelect } from "./AuthoritiesSelect";
 
 const tableStyle = {
   background: "#82C7AF",
@@ -20,10 +21,11 @@ export const PaginatedEstablishmentsTable = () => {
   const [pageNum, setPageNum] = useState(1);
   const [pageCount] = useState(100);
   const [isLoading, setIsLoading] = useState(false);
+  const [authorityId, setAuthorityId] = useState<string>();
 
   useEffect(() => {
     setIsLoading(true);
-    getEstablishmentRatings(pageNum).then(
+    searchEstablishmentRatings(pageNum, authorityId).then(
       (result) => {
         setEstablishments(result?.establishments);
       },
@@ -34,12 +36,12 @@ export const PaginatedEstablishmentsTable = () => {
       setIsLoading(false)}
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [authorityId]);
 
   async function handlePreviousPage() {
     pageNum > 1 && setPageNum(pageNum - 1);
     setIsLoading(true);
-    getEstablishmentRatings(pageNum).then(
+    searchEstablishmentRatings(pageNum, authorityId).then(
       (result) => {
         setEstablishments(result.establishments);
       },
@@ -54,7 +56,7 @@ export const PaginatedEstablishmentsTable = () => {
   async function handleNextPage() {
     pageNum < pageCount && setPageNum(pageNum + 1);
     setIsLoading(true);
-    getEstablishmentRatings(pageNum).then(
+    searchEstablishmentRatings(pageNum, authorityId).then(
       (result) => {
         setEstablishments(result.establishments);
       },
@@ -75,6 +77,7 @@ export const PaginatedEstablishmentsTable = () => {
         {
           (isLoading && <label>Loading...</label>)
         }
+        <AuthoritiesSelect authorityId={authorityId} onChange={(e) => setAuthorityId(e.target.value)} />
         <EstablishmentsTable establishments={establishments} />
         <EstablishmentsTableNavigation
           pageNum={pageNum}
