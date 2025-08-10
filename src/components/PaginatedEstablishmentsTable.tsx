@@ -81,6 +81,7 @@ export const PaginatedEstablishmentsTable = () => {
           pageCount={pageCount}
           onPreviousPage={handlePreviousPage}
           onNextPage={handleNextPage}
+          isLoading={isLoading}
         />
       </div>
     );

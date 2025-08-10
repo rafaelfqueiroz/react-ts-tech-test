@@ -7,19 +7,20 @@ type EstablishmentsTableNavigationType = {
   pageCount: number;
   onPreviousPage: () => void;
   onNextPage: () => void;
+  isLoading: boolean
 };
 
 export const EstablishmentsTableNavigation = (
   props: EstablishmentsTableNavigationType
 ) => {
-  const { pageNum, pageCount, onPreviousPage, onNextPage } = props;
+  const { pageNum, pageCount, onPreviousPage, onNextPage, isLoading } = props;
   return (
     <nav>
       {
         <button
           type="button"
           style={buttonStyle}
-          disabled={pageNum <= 1}
+          disabled={isLoading || pageNum <= 1}
           onClick={onPreviousPage}
         >
           -
@@ -30,7 +31,7 @@ export const EstablishmentsTableNavigation = (
         <button
           type="button"
           style={buttonStyle}
-          disabled={pageNum >= pageCount}
+          disabled={isLoading || pageNum >= pageCount}
           onClick={onNextPage}
         >
           +
