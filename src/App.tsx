@@ -1,7 +1,7 @@
 import { Component } from "react";
 import HomePage from "./components/HomePage";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-import { EstablishmentDetailPage } from "./components/EstablishmentDetail";
+import { EstablishmentDetailPage } from "./components/EstablishmentDetailPage";
 
 class App extends Component {
   render() {
