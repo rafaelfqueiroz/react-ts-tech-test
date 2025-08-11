@@ -19,7 +19,6 @@ describe('EstablishmentsTableNavigation', () => {
     const prevButton = screen.getByRole('button', { name: '-' });
     const nextButton = screen.getByRole('button', { name: '+' });
 
-    // Click both buttons
     fireEvent.click(prevButton);
     fireEvent.click(nextButton);
 
