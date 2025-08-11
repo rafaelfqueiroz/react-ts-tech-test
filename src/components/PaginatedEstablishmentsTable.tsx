@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { EstablishmentsTable } from "./EstablishmentsTable";
 import { EstablishmentsTableNavigation } from "./EstablishmentsTableNavigation";
-import { searchEstablishmentRatings } from "../api/ratingsAPI";
+import { EstablishmentsType, getEstablishmentRatings, searchEstablishmentRatings } from "../api/ratingsAPI";
 import { AuthoritiesSelect } from "./AuthoritiesSelect";
 
 const tableStyle = {
@@ -24,41 +24,31 @@ export const PaginatedEstablishmentsTable = () => {
   const [authorityId, setAuthorityId] = useState<string>();
 
   useEffect(() => {
-    setIsLoading(true);
-    searchEstablishmentRatings(pageNum, authorityId).then(
-      (result) => {
-        setEstablishments(result?.establishments);
-      },
-      (error) => {
-        setError(error);
-      }
-    ).finally(() => {
-      setIsLoading(false)}
-    );
+    handleTableLoad()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authorityId]);
 
   async function handlePreviousPage() {
     pageNum > 1 && setPageNum(pageNum - 1);
-    setIsLoading(true);
-    searchEstablishmentRatings(pageNum, authorityId).then(
-      (result) => {
-        setEstablishments(result.establishments);
-      },
-      (error) => {
-        setError(error);
-      }
-    ).finally(() => {
-      setIsLoading(false)}
-    );
+    handleTableLoad()
   }
 
   async function handleNextPage() {
     pageNum < pageCount && setPageNum(pageNum + 1);
-    setIsLoading(true);
-    searchEstablishmentRatings(pageNum, authorityId).then(
+    handleTableLoad()
+  }
+
+  async function handleTableLoad() {
+    let establishmentsResponse: Promise<EstablishmentsType>;
+    setIsLoading(true)
+    if (!authorityId || authorityId === "-1") {
+      establishmentsResponse = getEstablishmentRatings(pageNum);
+    } else {
+      establishmentsResponse = searchEstablishmentRatings(pageNum, authorityId)
+    }
+    establishmentsResponse.then(
       (result) => {
-        setEstablishments(result.establishments);
+        setEstablishments(result?.establishments);
       },
       (error) => {
         setError(error);

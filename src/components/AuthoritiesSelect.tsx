@@ -29,6 +29,7 @@ export const AuthoritiesSelect: React.FC<{authorityId: string | undefined, onCha
   } else {
     return (
       <select value={authorityId} onChange={onChange} disabled={isLoading}>
+        <option key={-1} value={-1}>Authorities</option>
         {
           authorities.map((at) => (
             <option key={at.LocalAuthorityId} value={at.LocalAuthorityId}>{at.Name}</option>
