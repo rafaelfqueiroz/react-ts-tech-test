@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './EstablishmentsTableRow.css';
 
 export const EstablishmentsTableRow: React.FC<{
@@ -5,7 +6,7 @@ export const EstablishmentsTableRow: React.FC<{
 }> = ({ establishment }) => {
   return (
     <tr className="establishment-row">
-      <td>{establishment?.BusinessName}</td>
+      <td><Link to={`establishments/${establishment?.FHRSID}`} >{establishment?.BusinessName}</Link></td>
       <td>{establishment?.RatingValue}</td>
     </tr>
   );

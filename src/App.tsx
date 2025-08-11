@@ -1,9 +1,18 @@
-import React, { Component } from "react";
+import { Component } from "react";
 import HomePage from "./components/HomePage";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { EstablishmentDetailPage } from "./components/EstablishmentDetail";
 
 class App extends Component {
   render() {
-    return <HomePage />;
+    return (
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />}></Route>
+          <Route path="establishments/:id" element={<EstablishmentDetailPage />}></Route>
+        </Routes>
+      </BrowserRouter>
+    )
   }
 }
 
