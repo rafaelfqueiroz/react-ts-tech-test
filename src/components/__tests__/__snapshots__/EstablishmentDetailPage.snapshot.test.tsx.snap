@@ -1,0 +1,52 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EstablishmentDetailPage snapshots matches snapshot after successful load 1`] = `
+<DocumentFragment>
+  <div>
+    <h2>
+      Establishment Details
+    </h2>
+    <div
+      class="establishment-detail"
+    >
+      <p>
+        <strong>
+          Name:
+        </strong>
+         Sample Cafe
+      </p>
+      <p>
+        <strong>
+          Rating:
+        </strong>
+         5
+      </p>
+      <p>
+        <strong>
+          Date of Inspection:
+        </strong>
+         12/08/23
+      </p>
+      <p>
+        <strong>
+          Address:
+        </strong>
+         10 Downing St, Westminster, London
+      </p>
+    </div>
+    <a
+      href="/"
+    >
+      Back
+    </a>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`EstablishmentDetailPage snapshots matches snapshot on error 1`] = `
+<DocumentFragment>
+  <div>
+    Network error
+  </div>
+</DocumentFragment>
+`;
