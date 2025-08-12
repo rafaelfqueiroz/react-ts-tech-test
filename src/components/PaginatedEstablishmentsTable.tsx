@@ -25,17 +25,14 @@ export const PaginatedEstablishmentsTable = () => {
 
   useEffect(() => {
     handleTableLoad()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [authorityId]);
+  }, [authorityId, pageNum])
 
   async function handlePreviousPage() {
     pageNum > 1 && setPageNum(pageNum - 1);
-    handleTableLoad()
   }
 
   async function handleNextPage() {
     pageNum < pageCount && setPageNum(pageNum + 1);
-    handleTableLoad()
   }
 
   async function handleTableLoad() {
