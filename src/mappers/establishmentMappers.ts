@@ -1,4 +1,3 @@
-// src/mappers/establishmentMappers.ts
 import type { Establishment } from '../models/establishment';
 import type { EstablishmentType } from '../api/ratingsAPI';
 

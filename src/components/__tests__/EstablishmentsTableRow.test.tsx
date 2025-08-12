@@ -1,25 +1,23 @@
-import { MemoryRouter } from 'react-router-dom';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { EstablishmentsTableRow } from '../EstablishmentsTableRow';
+import { renderWithProviders } from '../../tests/testUtils';
 
 function renderRow(establishment?: { [key: string]: string } | null) {
-  return render(
-    <MemoryRouter initialEntries={['/']}>
-      <table>
-        <tbody>
-          <EstablishmentsTableRow establishment={establishment as any} />
-        </tbody>
-      </table>
-    </MemoryRouter>
+  return renderWithProviders(
+    <table>
+      <tbody>
+        <EstablishmentsTableRow establishment={establishment as any} />
+      </tbody>
+    </table>
   );
 }
 
 describe('EstablishmentsTableRow', () => {
   it('renders business link with correct href and rating value', () => {
     const establishment = {
-      FHRSID: '123',
-      BusinessName: 'Acme Cafe',
-      RatingValue: '5',
+      id: '123',
+      name: 'Acme Cafe',
+      rating: '5',
     };
 
     renderRow(establishment);
@@ -35,10 +33,10 @@ describe('EstablishmentsTableRow', () => {
 
     const link = screen.getByRole('link');
     expect(link.textContent).toBe('');
-    expect(link).toHaveAttribute('href', expect.stringContaining('/establishments/undefined'));
+    expect(link).toHaveAttribute('href', expect.stringContaining('/establishments/null'));
 
     const cells = screen.getAllByRole('cell');
-    expect(cells).toHaveLength(2);
+    expect(cells).toHaveLength(3);
     expect(cells[1].textContent).toBe('');
   });
 });
