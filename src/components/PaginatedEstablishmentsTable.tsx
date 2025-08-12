@@ -4,6 +4,7 @@ import { EstablishmentsTableNavigation } from "./EstablishmentsTableNavigation";
 import { EstablishmentsType, getEstablishmentRatings, searchEstablishmentRatings } from "../api/ratingsAPI";
 import { AuthoritiesSelect } from "./AuthoritiesSelect";
 import { Establishment } from "../models/establishment";
+import { mapApiToModel } from "../mappers/establishmentMappers";
 
 const tableStyle = {
   background: "#82C7AF",
@@ -44,13 +45,7 @@ export const PaginatedEstablishmentsTable = () => {
     }
     establishmentsResponse.then(
       (result) => {
-        const est: Establishment[] = result?.establishments.map((e) => {
-          return {
-            id: e.FHRSID,
-            name: e.BusinessName,
-            rating: e.RatingValue
-          } as Establishment;
-        });
+        const est: Establishment[] = result?.establishments.map(mapApiToModel);
         setEstablishments(est);
       },
       (error) => {

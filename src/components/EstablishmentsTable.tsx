@@ -19,17 +19,8 @@ export const EstablishmentsTable: React.FC<{
           <th style={headerStyle}>Business Name</th>
           <th style={headerStyle}>Rating Value</th>
         </tr>
-        {establishments &&
-          establishments?.map(
-            (
-              establishment: Establishment | null | undefined,
-              index: React.Key | null | undefined
-            ) => (
-              <EstablishmentsTableRow
-                key={index}
-                establishment={establishment}
-              />
-            )
+        {establishments?.map(
+            (est) => ( <EstablishmentsTableRow key={est.id} establishment={est} /> )
           )}
       </tbody>
     </table>
