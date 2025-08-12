@@ -3,6 +3,7 @@ import { EstablishmentsTable } from "./EstablishmentsTable";
 import { EstablishmentsTableNavigation } from "./EstablishmentsTableNavigation";
 import { EstablishmentsType, getEstablishmentRatings, searchEstablishmentRatings } from "../api/ratingsAPI";
 import { AuthoritiesSelect } from "./AuthoritiesSelect";
+import { Establishment } from "../models/establishment";
 
 const tableStyle = {
   background: "#82C7AF",
@@ -15,9 +16,7 @@ const tableStyle = {
 export const PaginatedEstablishmentsTable = () => {
   const [error, setError] =
     useState<{ message: string; [key: string]: string }>();
-  const [establishments, setEstablishments] = useState<
-    { [key: string]: string }[]
-  >([]);
+  const [establishments, setEstablishments] = useState<Establishment[]>([]);
   const [pageNum, setPageNum] = useState(1);
   const [pageCount] = useState(100);
   const [isLoading, setIsLoading] = useState(false);
@@ -45,7 +44,14 @@ export const PaginatedEstablishmentsTable = () => {
     }
     establishmentsResponse.then(
       (result) => {
-        setEstablishments(result?.establishments);
+        const est: Establishment[] = result?.establishments.map((e) => {
+          return {
+            id: e.FHRSID,
+            name: e.BusinessName,
+            rating: e.RatingValue
+          } as Establishment;
+        });
+        setEstablishments(est);
       },
       (error) => {
         setError(error);

@@ -1,5 +1,5 @@
 export type EstablishmentsType = {
-  establishments: {}[];
+  establishments: EstablishmentType[];
   meta: {
     dataSource: string;
     extractDate: string;

@@ -1,6 +1,7 @@
 import React from "react";
 import { EstablishmentsTableRow } from "./EstablishmentsTableRow";
 import PropTypes from "prop-types";
+import { Establishment } from "../models/establishment";
 
 const headerStyle: { [key: string]: string | number } = {
   paddingBottom: "10px",
@@ -9,7 +10,7 @@ const headerStyle: { [key: string]: string | number } = {
 };
 
 export const EstablishmentsTable: React.FC<{
-  establishments: { [key: string]: string }[] | null | undefined;
+  establishments: Establishment[] | null | undefined;
 }> = ({ establishments }) => {
   return (
     <table>
@@ -21,7 +22,7 @@ export const EstablishmentsTable: React.FC<{
         {establishments &&
           establishments?.map(
             (
-              establishment: { [key: string]: string } | null | undefined,
+              establishment: Establishment | null | undefined,
               index: React.Key | null | undefined
             ) => (
               <EstablishmentsTableRow
